@@ -1,0 +1,11 @@
+4g duckdb_join.py: spilled 0 MB
+4g polars_join.py: spilled 303 MB
+3g duckdb_join.py: spilled 953 MB
+3g polars_join.py: spilled 363 MB
+2560m duckdb_join.py: spilled 1350 MB
+2560m polars_join.py: killed
+2g duckdb_join.py: spilled 1733 MB
+2g polars_join.py: killed
+2560m polars_join.py: spilled 423 MB
+2560m polars_join.py: spilled 424 MB
+2560m polars_join.py: spilled 429 MB

@@ -1,0 +1,4 @@
+1536m duckdb_groupby.py: spilled 0 MB
+1536m polars_groupby.py: spilled 162 MB
+1g duckdb_groupby.py: spilled 74 MB
+1g polars_groupby.py: killed
