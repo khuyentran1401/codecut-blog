@@ -6,7 +6,7 @@ PY=.venv/bin/python
 unset VIRTUAL_ENV  # keep checkers from picking up another project's environment
 
 echo "== ty"
-.venv/bin/ty check --python .venv --warn unsound-return "$FILE"
+.venv/bin/ty check --python .venv "$FILE"
 echo "== Pyrefly"
 .venv/bin/pyrefly check --preset strict --python-interpreter-path "$PY" "$FILE"
 echo "== Pyright"

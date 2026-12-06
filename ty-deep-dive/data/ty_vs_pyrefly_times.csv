@@ -1,0 +1,17 @@
+project,mode,checker,ms
+FastAPI,full check,ty,59.9
+FastAPI,full check,Pyrefly,107
+pandas,full check,ty,259
+pandas,full check,Pyrefly,549
+PyTorch,full check,ty,898
+PyTorch,full check,Pyrefly,771
+Home Assistant,full check,ty,1624
+Home Assistant,full check,Pyrefly,1718
+FastAPI,after edit,ty,5.72
+FastAPI,after edit,Pyrefly,61.3
+pandas,after edit,ty,23.1
+pandas,after edit,Pyrefly,164
+PyTorch,after edit,ty,3.08
+PyTorch,after edit,Pyrefly,21.1
+Home Assistant,after edit,ty,18.7
+Home Assistant,after edit,Pyrefly,76.1

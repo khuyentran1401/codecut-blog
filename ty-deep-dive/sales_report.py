@@ -1,8 +1,7 @@
 import os
 import sqlite3
-from dataclasses import dataclass
 from pathlib import Path
-from typing import TypedDict, cast
+from typing import Literal, TypedDict, cast
 
 import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field
@@ -19,8 +18,10 @@ class Sale(TypedDict):
     revenue: float
 
 
-def load_regions(db: sqlite3.Connection) -> list[str]:
-    return db.execute("SELECT DISTINCT region FROM sales").fetchall()
+def is_target_region(region: str) -> bool:
+    if region == "EU" or "US":
+        return True
+    return False
 
 
 def top_sales(sales: list[Sale]) -> list[Sale]:
@@ -31,14 +32,10 @@ def top_sales(sales: list[Sale]) -> list[Sale]:
     return ranked[:3]
 
 
-@dataclass
-class Summary:
-    totals: tuple[float]
-
-    def mean(self) -> float | None:
-        if self.totals:
-            return sum(self.totals) / len(self.totals)
-        return None
+def ship_order(status: Literal["paid", "pending"]) -> str:
+    if not status:
+        return "skip: no status"
+    return "ship" if status == "paid" else "wait"
 
 
 def label(region: str) -> str:
