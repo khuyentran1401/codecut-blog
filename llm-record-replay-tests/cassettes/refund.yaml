@@ -1,0 +1,57 @@
+interactions:
+- request:
+    body: '{"model":"mistral-small3.2:24b","messages":[{"role":"system","content":"Classify
+      the support ticket as billing, bug, account, or other. Reply with the category
+      only."},{"role":"user","content":"How do I get a refund for the annual plan?"}],"max_tokens":5,"temperature":0}'
+    headers:
+      accept:
+      - application/json
+      accept-encoding:
+      - gzip, deflate
+      connection:
+      - keep-alive
+      content-length:
+      - '271'
+      content-type:
+      - application/json
+      host:
+      - localhost:11434
+      user-agent:
+      - OpenAI/Python 3.74.1
+      x-stainless-arch:
+      - arm64
+      x-stainless-async:
+      - 'false'
+      x-stainless-lang:
+      - python
+      x-stainless-os:
+      - MacOS
+      x-stainless-package-version:
+      - 3.74.1
+      x-stainless-read-timeout:
+      - '600'
+      x-stainless-retry-count:
+      - '0'
+      x-stainless-runtime:
+      - CPython
+      x-stainless-runtime-version:
+      - 3.11.11
+    method: POST
+    uri: http://localhost:11434/v1/chat/completions
+  response:
+    body:
+      string: '{"id":"chatcmpl-162","object":"chat.completion","created":1797961918,"model":"mistral-small3.2:24b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"billing"},"finish_reason":"stop"}],"usage":{"prompt_tokens":37,"prompt_tokens_details":{"cached_tokens":25},"completion_tokens":3,"total_tokens":40}}
+
+        '
+    headers:
+      content-length:
+      - '346'
+      content-type:
+      - application/json
+      date:
+      - Tue, 22 Dec 2026 17:51:58 GMT
+    http_version: HTTP/1.1
+    status:
+      code: 200
+      message: OK
+version: 1
