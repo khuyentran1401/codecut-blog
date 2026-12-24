@@ -41,16 +41,16 @@ interactions:
     uri: http://localhost:11434/v1/chat/completions
   response:
     body:
-      string: '{"id":"chatcmpl-475","object":"chat.completion","created":1797961917,"model":"mistral-small3.2:24b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"billing"},"finish_reason":"stop"}],"usage":{"prompt_tokens":36,"prompt_tokens_details":{"cached_tokens":35},"completion_tokens":3,"total_tokens":39}}
+      string: '{"id":"chatcmpl-383","object":"chat.completion","created":1798046500,"model":"mistral-small3.2:24b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"billing"},"finish_reason":"stop"}],"usage":{"prompt_tokens":36,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens":3,"total_tokens":39}}
 
         '
     headers:
       content-length:
-      - '346'
+      - '345'
       content-type:
       - application/json
       date:
-      - Tue, 22 Dec 2026 17:51:57 GMT
+      - Wed, 23 Dec 2026 17:21:40 GMT
     http_version: HTTP/1.1
     status:
       code: 200

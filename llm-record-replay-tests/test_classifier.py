@@ -1,10 +1,11 @@
+import os
+
 import pytest
-from vcr.errors import CannotOverwriteExistingCassetteException
+import vcr
 
-import classifier
 from classifier import CATEGORIES, classify_ticket
-from llm_vcr import llm_vcr
 
+# Five made-up support tickets to classify
 TICKETS = {
     "charged_twice": "I was charged twice for my subscription this month.",
     "export_crash": "The app crashes every time I click the export button.",
@@ -16,17 +17,10 @@ TICKETS = {
 
 @pytest.mark.parametrize("name", TICKETS)
 def test_returns_known_category(name):
-    with llm_vcr.use_cassette(f"{name}.yaml"):
+    with vcr.use_cassette(
+        f"cassettes/{name}.yaml",
+        match_on=["method", "scheme", "host", "port", "path", "query", "body"],  # a changed prompt misses
+        filter_headers=["authorization"],  # keep the API key out of the cassette
+        record_mode="none" if os.environ.get("CI") else "once",  # never record in CI
+    ):
         assert classify_ticket(TICKETS[name]) in CATEGORIES
-
-
-def test_billing_ticket():
-    with llm_vcr.use_cassette("charged_twice.yaml"):
-        assert classify_ticket(TICKETS["charged_twice"]) == "billing"
-
-
-def test_changed_prompt_misses_the_recording(monkeypatch):
-    monkeypatch.setattr(classifier, "PROMPT", classifier.PROMPT + " Answer in French.")
-    with llm_vcr.use_cassette("charged_twice.yaml", record_mode="none"):
-        with pytest.raises(CannotOverwriteExistingCassetteException):
-            classify_ticket(TICKETS["charged_twice"])

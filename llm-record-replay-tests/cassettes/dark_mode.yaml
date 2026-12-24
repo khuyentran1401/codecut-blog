@@ -40,7 +40,7 @@ interactions:
     uri: http://localhost:11434/v1/chat/completions
   response:
     body:
-      string: '{"id":"chatcmpl-251","object":"chat.completion","created":1797961918,"model":"mistral-small3.2:24b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"other"},"finish_reason":"stop"}],"usage":{"prompt_tokens":33,"prompt_tokens_details":{"cached_tokens":25},"completion_tokens":2,"total_tokens":35}}
+      string: '{"id":"chatcmpl-627","object":"chat.completion","created":1798046501,"model":"mistral-small3.2:24b","system_fingerprint":"fp_ollama","choices":[{"index":0,"message":{"role":"assistant","content":"other"},"finish_reason":"stop"}],"usage":{"prompt_tokens":33,"prompt_tokens_details":{"cached_tokens":25},"completion_tokens":2,"total_tokens":35}}
 
         '
     headers:
@@ -49,7 +49,7 @@ interactions:
       content-type:
       - application/json
       date:
-      - Tue, 22 Dec 2026 17:51:58 GMT
+      - Wed, 23 Dec 2026 17:21:41 GMT
     http_version: HTTP/1.1
     status:
       code: 200

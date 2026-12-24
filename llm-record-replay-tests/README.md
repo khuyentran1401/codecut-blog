@@ -7,9 +7,7 @@ Companion code for the CodeCut article *Test Your LLM App Without Paying for Eve
 | Path | What it holds |
 | --- | --- |
 | `classifier.py` | The function under test: sends a support ticket to an LLM and returns its category |
-| `llm_vcr.py` | VCR.py settings for LLM calls: a custom matcher, `filter_headers`, and `record_mode="none"` in CI |
-| `test_classifier.py` | pytest tests, including one that checks a changed prompt misses the recording |
-| `default_matching.py` | Shows what VCR.py does with default settings: replays the old answer and saves the key |
+| `test_classifier.py` | The pytest test, wrapped in a VCR.py cassette that matches on the body, drops the `authorization` header, and never records in CI |
 | `cassettes/` | The recorded calls the tests replay. Committed, with no API key in them |
 
 ## Setup
@@ -28,12 +26,6 @@ To use the OpenAI API instead, set three environment variables:
 export OPENAI_BASE_URL=https://api.openai.com/v1
 export OPENAI_API_KEY=sk-...
 export MODEL=gpt-4o-mini
-```
-
-## Run
-
-```bash
-python default_matching.py   # default VCR.py settings: old answer replayed, key saved
 ```
 
 ## Test
